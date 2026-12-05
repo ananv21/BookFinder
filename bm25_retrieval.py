@@ -2,49 +2,53 @@ import json
 from pyserini.search.lucene import LuceneSearcher
 
 
-def load_books(book_file):
-    books = {}
-    with open(book_file, 'r') as f:
+#referenced mp1 code
+def load_book_db(file):
+    db = {}
+    with open(file, 'r') as f:
         for line in f:
-            record = json.loads(line)
-            books[record["id"]] = record
-    return books
+            rec = json.loads(line)
+            db[rec["id"]] = rec
+    return db
 
 
-def search_books(searcher, books, query, top_k=10):
-    query = " ".join(query.split()[:500])
-    hits = searcher.search(query, k=top_k)
-    results = []
+#referenced mp1 code
+def search_book_db(s, db, q, k=10):
+    words = q.split()
+    q = " ".join(words[:500])
+    hits = s.search(q, k=k)
+    res = []
     for hit in hits:
-        record = books[hit.docid]
-        results.append({
+        rec = db[hit.docid]
+        res.append({
             "id": hit.docid,
             "score": hit.score,
-            "title": record["title"],
-            "author": record["author"],
+            "title": rec["title"],
+            "author": rec["author"],
         })
-    return results
+    return res
 
 
-def print_results(results):
+def results_see(res):
     rank = 1
-    for r in results:
+    for r in res:
         print(f"{rank}. {r['title']} by {r['author']} (score: {round(r['score'], 3)})")
         rank = rank + 1
 
 
-def main():
-    books = load_books("data/whatsthatbook_14441_gold_books.jsonl")
-    searcher = LuceneSearcher("book_index")
-    searcher.set_bm25(k1=0.9, b=0.4)
+def book_finder():
+    db = load_book_db("data/whatsthatbook_14441_gold_books.jsonl")
+    s = LuceneSearcher("book_index")
+    s.set_bm25(k1=0.9, b=0.4)
 
     while True:
-        query = input("\nDescribe the book (or type quit): ")
-        if query == "quit":
+        print()
+        q = input("Describe the book (or type quit): ")
+        if q == "quit":
             break
-        results = search_books(searcher, books, query, top_k=10)
-        print_results(results)
+        res = search_book_db(s, db, q, k=10)
+        results_see(res)
 
 
 if __name__ == "__main__":
-    main()
+    book_finder()

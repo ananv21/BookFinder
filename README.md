@@ -15,4 +15,4 @@ Code files:
 3) Install requirements:
 ```pip install -r requirements.txt```
 4) Unzip data.zip and book_index.zip
-5) Bring up UI: ```streamlit run UI.py```
+5) Bring up UI: ```streamlit run UI.py```. Choose BM25 or Semantic search in the UI. The first Semantic search builds the FAISS index (~30 seconds) and saves it to faiss_index/, then later searches are fast.

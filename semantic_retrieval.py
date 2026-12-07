@@ -1,4 +1,5 @@
 import os
+os.environ["OMP_NUM_THREADS"] = "1"
 import json
 import faiss
 from sentence_transformers import SentenceTransformer
@@ -33,7 +34,6 @@ def build_faiss_db(db, m, folder):
 
 
 def load_faiss_db(folder):
-    faiss.omp_set_num_threads(1)
     idx = faiss.read_index(os.path.join(folder, "books.index"))
     with open(os.path.join(folder, "ids.json"), 'r') as f:
         ids = json.load(f)

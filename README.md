@@ -1,7 +1,16 @@
 Data files:
-1) **data**: Contains **whatsthatbook_14441_gold_books.jsonl**, the raw book dataset from the "What's that Book?" Hugging Face repository. There are 14441 records totally; each corresponds to a unique book (with fields like title, author, description, etc.)
-2) **processed_corpus**: Cleaned and processed book dataset for indexing use
-3) **book_index**: BM25-index over books in the "What's that Book?" dataset
+1) **data.zip**: Contains **whatsthatbook_14441_gold_books.jsonl**, the raw book dataset from the "What's that Book?" Hugging Face repository. There are 14441 records totally; each corresponds to a unique book (with fields like title, author, description, etc.)
+2) **processed_corpus.zip**: Cleaned and processed book dataset for indexing use
+3) **book_index.zip**: BM25-index over books in the "What's that Book?" dataset
 
 Code files:
 1) **preprocess_and_index.py**: Contains functionalities for preprocessing and indexing the "What's that Book" gold books dataset
+2) **bm25_retrieval.py**: Functions for implementing BM25-based retrieval over the book index
+3) **semantic_retrieval.py**: Functions for implementing semantic retrieval over books via FAISS embeddings
+4) **UI.py**: Code for running the streamlit-based UI interface for our project 
+
+**IMPORTANT -> Instructions for running the project on your local machine:**
+1) Clone this repository; navigate to the "BookFinder" directory.
+2) Install requirements
+3) Unzip data.zip and book_index.zip
+4) Bring up UI via: **streamlit run UI.py**

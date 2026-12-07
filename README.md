@@ -10,8 +10,9 @@ Code files:
 4) **UI.py**: Code for running the streamlit-based UI interface for our project 
 
 **IMPORTANT -> Instructions for running the project on your local machine:**
-1) Clone this repository; navigate to the "BookFinder" directory.
-2) Install requirements:
+1) Clone this repository: ```git clone https://github.com/ananv21/BookFinder.git```
+2) Navigate to the "BookFinder" directory.
+3) Install requirements:
 ```pip install -r requirements.txt```
-3) Unzip data.zip and book_index.zip
-4) Bring up UI: ```streamlit run UI.py```
+4) Unzip data.zip and book_index.zip
+5) Bring up UI: ```streamlit run UI.py```

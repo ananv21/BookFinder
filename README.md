@@ -11,6 +11,6 @@ Code files:
 
 **IMPORTANT -> Instructions for running the project on your local machine:**
 1) Clone this repository; navigate to the "BookFinder" directory.
-2) Install requirements
+2) Install requirements via: **pip install -r requirements.txt**
 3) Unzip data.zip and book_index.zip
 4) Bring up UI via: **streamlit run UI.py**

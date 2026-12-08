@@ -1,18 +1,41 @@
-Data files:
+# CS 410 Final Project: BookFinder
+This repository contains the source code for **BookFinder**, our final project for CS 410, Fall 2026. This is a software that allows you to input the description of a book you don't recall the name of, and outputs a list of book candidates that fit that description.
+
+## Files
+### Data files:
 1) **data.zip**: Contains **whatsthatbook_14441_gold_books.jsonl**, the raw book dataset from the "What's that Book?" Hugging Face repository. There are 14441 records totally; each corresponds to a unique book (with fields like title, author, description, etc.)
 2) **processed_corpus.zip**: Cleaned and processed book dataset for indexing use
 3) **book_index.zip**: BM25-index over books in the "What's that Book?" dataset
 
-Code files:
+### Code files:
 1) **preprocess_and_index.py**: Contains functionalities for preprocessing and indexing the "What's that Book" gold books dataset
 2) **bm25_retrieval.py**: Functions for implementing BM25-based retrieval over the book index
 3) **semantic_retrieval.py**: Functions for implementing semantic retrieval over books via FAISS embeddings
-4) **UI.py**: Code for running the streamlit-based UI interface for our project 
+4) **UI.py**: Code for running the streamlit-based UI interface for our project
 
-**IMPORTANT -> Instructions for running the project on your local machine:**
+Required packages are in **requirements.txt**.
+
+## Local Setup
+You can run our software locally via your IDE terminal (VSCode, Cursor, etc.) using the following steps:
 1) Clone this repository: ```git clone https://github.com/ananv21/BookFinder.git```
 2) Navigate to the "BookFinder" directory.
 3) Install requirements:
 ```pip install -r requirements.txt```
 4) Unzip data.zip and book_index.zip
-5) Bring up UI: ```streamlit run UI.py```. Choose BM25 or Semantic search in the UI. The first Semantic search builds the FAISS index (~30 seconds) and saves it to faiss_index/, then later searches are fast.
+5) Bring up UI: ```streamlit run UI.py```
+
+## Using the Software
+If your local setup is successful, you should see a window that looks like this on your browser:
+<img width="891" height="580" alt="Screenshot 2026-12-07 at 7 26 47 PM" src="https://github.com/user-attachments/assets/b59fdc3d-af9f-42a5-9b6d-d155054e7b7b" />
+1) Enter a description of the book you're looking for in the text box below 'Book description'
+2) The slider allows you to control the number of results you want to see (minimum 1; maximum 20).
+3) Choose the search method you want to use (BM25 or Semantic Search). **Note: The first-time use of the 'Semantic' search option builds the FAISS index (~30 seconds) and saves it to faiss_index/. Subsequent searches are much faster.**
+4) Click on the 'Search' button; the names, authors, and descriptions of the books that match the description you provided will be displayed below, in decreasing order of BM25/semantic search retrieval score.
+<img width="589" height="671" alt="Screenshot 2026-12-07 at 7 29 48 PM" src="https://github.com/user-attachments/assets/3d9e5f58-151b-4570-9de2-82c75d44bbfc" />
+
+## Implementation
+The implementation of our software is as follows:
+### 1. Data
+### 2. Retrieval methods
+### 3. User interface
+### 4. Evaluation

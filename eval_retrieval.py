@@ -4,9 +4,6 @@ eval_retrieval.py - evaluate BookFinder's BM25 and semantic retrievers.
 Each WhatsThatBook query has exactly ONE gold book, so for every query we find
 the rank of that book in the retriever's results and compute:
   Recall@k, MRR, nDCG@10, and Precision@10 (capped at 0.1 with one relevant book).
-
-Example:
-  python eval_retrieval.py --queries data/wtb_test.jsonl --methods bm25 semantic
 """
 import argparse
 import json
@@ -17,7 +14,7 @@ CUTOFFS = [1, 5, 10, 20, 50, 100]
 
 
 def load_queries(path, query_field="question", gold_field="book_id", limit=None):
-    """Reads a .jsonl (one object per line) or .json (list) file of labeled queries."""
+    # Reads a .jsonl (one object per line) or .json (list) file of labeled queries.
     with open(path, "r") as f:
         if path.endswith(".jsonl"):
             rows = [json.loads(line) for line in f if line.strip()]
@@ -31,7 +28,7 @@ def load_queries(path, query_field="question", gold_field="book_id", limit=None)
 
 
 def rank_of_gold(ranked_ids, gold_id):
-    """1-based rank of the gold book, or None if it is not retrieved."""
+    #1-based rank of the gold book, or None if it is not retrieved.
     for i, doc_id in enumerate(ranked_ids, start=1):
         if doc_id == gold_id:
             return i

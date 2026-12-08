@@ -38,7 +38,7 @@ The implementation of our software is as follows:
 ### 1. Data
 Our software uses the ‘What’s that Book’ dataset to create its searchable index. This dataset contains 14,441 query-book pairs collected from Goodreads - each query corresponds to a unique book. More information about this data can be found here: https://huggingface.co/datasets/nlpkevinl/whatsthatbook
 ### 2. Retrieval methods
-We have implemented 2 different retrieval methods:
+We have implemented 2 different retrieval methods to identify the book candidates most relevant to the description input by a user:
 #### a) BM25-based search
 The Pyserini library was used to build a BM25 index over the processed 'What's that Book' data, and BM25-based retrieval functionalities were implemented to identify relevant candidates from this index based on the user's input.
 #### b) Semantic search

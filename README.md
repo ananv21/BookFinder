@@ -43,4 +43,63 @@ We have implemented 2 different retrieval methods to identify the book candidate
 The Pyserini library was used to build a BM25 index over the processed 'What's that Book' data, and BM25-based retrieval functionalities were implemented to identify relevant candidates from this index based on the user's input.
 #### b) Semantic search
 ### 3. User interface
+
 ### 4. Evaluation
+Measures how well BM25 and semantic search find the right book for a forum post
+from the What's That Book dev split (1,444 queries, one correct book each).
+
+Setup (same env as the app):
+
+unzip eval_data.zip
+
+Run:
+
+```
+python eval_retrieval.py \
+  --queries data/whatsthatbook_14441_gold_posts_dev_1444.split_with_val.jsonl \
+  --out dev_results.json
+```
+
+Options: `--methods bm25 semantic`, `--limit 50` (quick test), `--depth 100`,
+`--device cpu` (default; avoids the Apple MPS crash).
+
+Output: `dev_results.json` with Recall@{1,5,10,20,50,100}, MRR@100, nDCG@10 and
+Precision@10 per method, plus the gold book's rank for every query.
+
+Metrics: Recall@k, MRR@100 and nDCG@10 are the main ones. Precision@10 and
+F-score are not informative here because each query has exactly one relevant
+book (Precision@10 is capped at 0.1).
+
+## Evaluation Results
+
+Evaluated on the What's That Book dev split (1,444 queries, one correct book each, 14,441 books).
+
+| Metric | BM25 | Semantic |
+|---|---|---|
+| Recall@1 | 0.040 | 0.073 |
+| Recall@10 | 0.096 | 0.204 |
+| Recall@100 | 0.222 | 0.397 |
+| MRR@100 | 0.058 | 0.116 |
+| nDCG@10 | 0.064 | 0.131 |
+
+**Key findings**
+- Semantic search (MiniLM + FAISS) roughly doubles BM25 on every metric
+  (Recall@10: 0.204 vs 0.096; MRR@100: 0.116 vs 0.058). Queries are vague,
+  from-memory descriptions that share few words with book blurbs, so meaning-based
+  matching beats keyword matching.
+- This is a hard task with 14,441 candidates and one correct book per query.
+  Semantic search ranks the right book in the top 10 about 300x more often than
+  random guessing (20.4% vs 0.07%).
+- The methods are complementary: BM25 finds 104 books that semantic search misses.
+  The union of both methods' hits covers up to about 47% Recall@100 (vs 40% for
+  semantic alone), an upper bound that motivates a hybrid approach.
+- Recall@1 (7%) is far below Recall@100 (40%), so re-ranking could move more of
+  the books already found in the top 100 toward the top of the list.
+- Precision@10 and F-score are not used for comparison because each query has one
+  correct book (Precision@10 is capped at 0.1).
+
+**Limitations / next steps:** results are on the dev split with untuned baselines.
+Next steps are hybrid fusion, a stronger embedding model, query cleaning, and
+cross-encoder re-ranking, with final numbers reported on the test split.
+
+ Raw results: `dev_results.json`.

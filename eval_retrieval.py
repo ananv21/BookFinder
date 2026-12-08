@@ -16,7 +16,7 @@ import os
 CUTOFFS = [1, 5, 10, 20, 50, 100]
 
 
-def load_queries(path, query_field="query", gold_field="book_id", limit=None):
+def load_queries(path, query_field="question", gold_field="book_id", limit=None):
     """Reads a .jsonl (one object per line) or .json (list) file of labeled queries."""
     with open(path, "r") as f:
         if path.endswith(".jsonl"):
@@ -63,11 +63,11 @@ def run_bm25(pairs, db, index_dir, k1, b, depth):
     return ranks
 
 
-def run_semantic(pairs, db, faiss_dir, depth):
+def run_semantic(pairs, db, faiss_dir, depth, device="cpu"):
     from tqdm import tqdm
     from sentence_transformers import SentenceTransformer
     from semantic_retrieval import load_faiss_db, search_book_db, build_faiss_db
-    model = SentenceTransformer("multi-qa-MiniLM-L6-cos-v1")
+    model = SentenceTransformer("multi-qa-MiniLM-L6-cos-v1", device=device)
     if not os.path.exists(faiss_dir):
         print("No FAISS index found - building it now (one-time, a few minutes)...")
         build_faiss_db(db, model, faiss_dir)
@@ -82,7 +82,7 @@ def run_semantic(pairs, db, faiss_dir, depth):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--queries", required=True, help="labeled queries file (.jsonl or .json)")
-    p.add_argument("--query-field", default="query")
+    p.add_argument("--query-field", default="question")
     p.add_argument("--gold-field", default="book_id")
     p.add_argument("--methods", nargs="+", default=["bm25", "semantic"], choices=["bm25", "semantic"])
     p.add_argument("--db", default="data/whatsthatbook_14441_gold_books.jsonl")
@@ -91,6 +91,7 @@ def main():
     p.add_argument("--depth", type=int, default=100, help="how many results to retrieve per query")
     p.add_argument("--limit", type=int, default=None, help="only use the first N queries (for quick tests)")
     p.add_argument("--out", default="eval_results.json")
+    p.add_argument("--device", default="cpu", help="device for the embedding model (cpu is safest on Mac)")
     args = p.parse_args()
 
     from bm25_retrieval import load_book_db
@@ -105,8 +106,11 @@ def main():
         if method == "bm25":
             ranks = run_bm25(pairs, db, args.bm25_index, 0.9, 0.4, args.depth)
         else:
-            ranks = run_semantic(pairs, db, args.faiss_dir, args.depth)
+            ranks = run_semantic(pairs, db, args.faiss_dir, args.depth, args.device)
         results[method] = {"metrics": compute_metrics(ranks), "ranks": ranks}
+        print(f"\n{method.upper()} done: " + ", ".join(f"{k}={v:.4f}" for k, v in results[method]["metrics"].items() if k != "n_queries"))
+        with open(args.out, "w") as f:
+            json.dump(results, f, indent=2)
 
     print()
     for method, r in results.items():

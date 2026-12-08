@@ -16,3 +16,39 @@ Code files:
 ```pip install -r requirements.txt```
 4) Unzip data.zip and book_index.zip
 5) Bring up UI: ```streamlit run UI.py```
+
+## Evaluation
+
+Measures how well BM25 and semantic search find the right book for a forum post
+from the What's That Book dev split (1,444 queries, one correct book each).
+
+Setup (same env as the app):
+
+unzip eval_data.zip
+
+Run:
+
+```
+python eval_retrieval.py \
+  --queries data/whatsthatbook_14441_gold_posts_dev_1444.split_with_val.jsonl \
+  --out dev_results.json
+```
+
+Options: `--methods bm25 semantic`, `--limit 50` (quick test), `--depth 100`,
+`--device cpu` (default; avoids the Apple MPS crash).
+
+Output: `dev_results.json` with Recall@{1,5,10,20,50,100}, MRR@100, nDCG@10 and
+Precision@10 per method, plus the gold book's rank for every query.
+
+Metrics: Recall@k, MRR@100 and nDCG@10 are the main ones. Precision@10 and
+F-score are not informative here because each query has exactly one relevant
+book (Precision@10 is capped at 0.1).
+
+Results (dev, n=1444):
+
+| Metric | BM25 | Semantic |
+|---|---|---|
+| Recall@10 | 0.096 | 0.204 |
+| Recall@100 | 0.222 | 0.397 |
+| MRR@100 | 0.058 | 0.116 |
+| nDCG@10 | 0.064 | 0.131 |

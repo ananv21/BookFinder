@@ -58,7 +58,7 @@ def build_index(input_dir: str, index_dir: str):
 
 def main():
     """main function for preprocessing and indexing"""
-    raw_data_file = f"data/whatsthatbook_14441_gold_books.jsonl"
+    raw_data_file = f"src_data/whatsthatbook_14441_gold_books.jsonl"
 
     # Directories where the processed corpus and index will be stored for toolkit
     processed_corpus_dir = "processed_corpus"

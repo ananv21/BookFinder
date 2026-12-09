@@ -3,7 +3,7 @@ This repository contains the source code for **BookFinder**, our final project f
 
 ## Files
 ### Data files:
-1) **data.zip**: Contains **whatsthatbook_14441_gold_books.jsonl**, the raw book dataset from the "What's that Book?" Hugging Face repository. There are 14441 records totally; each corresponds to a unique book (with fields like title, author, description, etc.)
+1) **src_data.zip**: Contains **whatsthatbook_14441_gold_books.jsonl**, the raw book dataset from the "What's that Book?" Hugging Face repository. There are 14441 records totally; each corresponds to a unique book (with fields like title, author, description, etc.)
 2) **processed_corpus.zip**: Cleaned and processed book dataset for indexing use
 3) **book_index.zip**: BM25-index over books in the "What's that Book?" dataset
 
@@ -26,7 +26,7 @@ You can run our software locally via your IDE terminal (VSCode, Cursor, etc.) us
 2) Navigate to the "BookFinder" directory.
 3) Install requirements:
 ```pip install -r requirements.txt```
-4) Unzip data.zip and book_index.zip
+4) Unzip src_data.zip and book_index.zip
 5) Bring up UI: ```streamlit run UI.py```
 
 ## Using the Software
@@ -63,7 +63,7 @@ Run:
 
 ```
 python eval_retrieval.py \
-  --queries data/whatsthatbook_14441_gold_posts_dev_1444.split_with_val.jsonl \
+  --queries src_data/whatsthatbook_14441_gold_posts_dev_1444.split_with_val.jsonl \
   --out dev_results.json
 ```
 

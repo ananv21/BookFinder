@@ -10,7 +10,7 @@ import semantic_retrieval
 
 @st.cache_resource
 def load_resources():
-    books = load_book_db("data/whatsthatbook_14441_gold_books.jsonl")
+    books = load_book_db("src_data/whatsthatbook_14441_gold_books.jsonl")
     searcher = LuceneSearcher("book_index")
     searcher.set_bm25(k1=0.9, b=0.4)
     return books, searcher

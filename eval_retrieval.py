@@ -82,7 +82,7 @@ def main():
     p.add_argument("--query-field", default="question")
     p.add_argument("--gold-field", default="book_id")
     p.add_argument("--methods", nargs="+", default=["bm25", "semantic"], choices=["bm25", "semantic"])
-    p.add_argument("--db", default="data/whatsthatbook_14441_gold_books.jsonl")
+    p.add_argument("--db", default="src_data/whatsthatbook_14441_gold_books.jsonl")
     p.add_argument("--bm25-index", default="book_index")
     p.add_argument("--faiss-dir", default="faiss_index")
     p.add_argument("--depth", type=int, default=100, help="how many results to retrieve per query")

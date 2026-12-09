@@ -58,7 +58,7 @@ def search_book_db(m, idx, ids, db, q, k=10):
 
 
 def book_finder():
-    db = load_book_db("data/whatsthatbook_14441_gold_books.jsonl")
+    db = load_book_db("src_data/whatsthatbook_14441_gold_books.jsonl")
     m = SentenceTransformer("multi-qa-MiniLM-L6-cos-v1")
     folder = "faiss_index"
 

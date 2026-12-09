@@ -37,7 +37,7 @@ def results_see(res):
 
 
 def book_finder():
-    db = load_book_db("data/whatsthatbook_14441_gold_books.jsonl")
+    db = load_book_db("src_data/whatsthatbook_14441_gold_books.jsonl")
     s = LuceneSearcher("book_index")
     s.set_bm25(k1=0.9, b=0.4)
 

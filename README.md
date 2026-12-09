@@ -56,7 +56,7 @@ from the What's That Book dev split (1,444 queries, one correct book each).
 
 Setup (same env as the app):
 
-unzip eval_data.zip
+unzip data/eval_data.zip
 
 Run:
 

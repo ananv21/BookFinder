@@ -13,6 +13,11 @@ This repository contains the source code for **BookFinder**, our final project f
 3) **semantic_retrieval.py**: Functions for implementing semantic retrieval over books via FAISS embeddings
 4) **UI.py**: Code for running the streamlit-based UI interface for our project
 
+### Evaluation files:
+1) **eval_retrieval.py**: Functions for evaluating our retrieval methods
+2) **dev_results.json**: Contains the results that are reported below in the 'Evaluation' section
+3) **eval_data.zip**: Data used for evaluation
+
 Required packages are in **requirements.txt**.
 
 ## Local Setup

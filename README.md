@@ -47,6 +47,7 @@ We have implemented 2 different retrieval methods to identify the book candidate
 #### a) BM25-based search
 The Pyserini library was used to build a BM25 index over the processed 'What's that Book' data, and BM25-based retrieval functionalities were implemented to identify relevant candidates from this index based on the user's input.
 #### b) Semantic search
+For each book, a short text was built from its title, author, genres, + cleaned description; it was then embedded using multi-qa-MiniLM-L6-cos-v1 sentence-transformers model. The embeddings are stored in a FAISS index (cosine similarity) saved to faiss_index/. At search time, the user's description is embedded with the same model and the closest books are returned. The index is built automatically the first time semantic search is run.
 ### 3. User interface
 
 ### 4. Evaluation

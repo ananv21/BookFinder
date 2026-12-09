@@ -49,6 +49,7 @@ The Pyserini library was used to build a BM25 index over the processed 'What's t
 #### b) Semantic search
 For each book, a short text was built from its title, author, genres, + cleaned description; it was then embedded using multi-qa-MiniLM-L6-cos-v1 sentence-transformers model. The embeddings are stored in a FAISS index (cosine similarity) saved to faiss_index/. At search time, the user's description is embedded with the same model and the closest books are returned. The index is built automatically the first time semantic search is run.
 ### 3. User interface
+The UI was built with Streamlit (UI.py). The book data + BM25 index are loaded once when the app starts; they're cached, so later searches are fast. The user types a book description, picks a search method (BM25 or Semantic) + chooses the number of results (1-20). On Search, the chosen method runs; the books are shown in ranked order with title, author, score + a dropdown for the description. The semantic model + FAISS index only load the first time Semantic is used; they're cached after that.
 
 ### 4. Evaluation
 Measures how well BM25 and semantic search find the right book for a forum post
